@@ -29,7 +29,18 @@ Train/test split 80/20, `random_state=42`, scored with R2 on the test set.
 | Random Forest | 0.91 |
 | **XGBoost (final model)** | **0.94** |
 
+
+
 Linear Regression performs poorly because the relationship between mix ingredients and strength is not a straight line (for example, strength grows quickly with age at first, then flattens). Tree-based models capture this non-linear behaviour.
+
+## Validation
+| Method | R2 (XGBoost) |
+|---|---|
+| Random 80/20 split | 0.94 |
+| 5-fold CV (shuffled) | 0.93 |
+| 5-fold CV grouped by mix recipe | 0.88 |
+
+The same mix recipe appears in the dataset at several ages, so a random split can place the same recipe in both train and test and give an optimistic score. Grouping by recipe tests the model on unseen mixes, so 0.88 is the more realistic estimate.
 
 ## Web app
 A Flask app takes the 8 inputs and returns the predicted strength.
